@@ -67,3 +67,16 @@ build/
 
 ## flake8
 .flake8
+# Coursework exclusions
+*.pth
+*.pt
+*.ckpt
+*.npz
+*.mp4
+*.log
+.env
+.env.*
+wandb/
+checkpoints/
+
+/results/runs/

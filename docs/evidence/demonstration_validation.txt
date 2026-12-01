@@ -1,0 +1,19 @@
+===== DATASET VALIDATION =====
+Dataset keys: ['acs', 'obs', 'info']
+Number of demonstrations: 100
+Actions shape: (100, 50, 5)
+Observations shape: (100, 51)
+Info shape: (100, 50)
+First episode actions: 50
+First episode observations: 51
+Action dimension: (5,)
+Minimum action value: -0.5
+Maximum action value: 0.5
+Actions contain NaN: False
+Actions contain infinity: False
+Successful demonstrations: 100
+Success rate: 100.0 %
+First observation keys: dict_keys(['observation', 'achieved_goal', 'desired_goal'])
+Consistent episode lengths: True
+Observation values finite: True
+===== VALIDATION COMPLETE =====

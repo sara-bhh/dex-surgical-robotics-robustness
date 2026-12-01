@@ -1,0 +1,28 @@
+pybullet build time: Jan 29 2025 23:19:57
+EGL device choice: -1 of 2.
+libEGL warning: failed to open /dev/dri/renderD128: Permission denied
+
+libEGL warning: failed to open /dev/dri/renderD128: Permission denied
+
+libEGL warning: failed to open /dev/dri/card0: Permission denied
+
+~/miniforge3/envs/dex/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+Creating NeedlePick environment...
+Environment created successfully.
+Environment reset successfully.
+Observation type: <class 'dict'>
+Observation space: Dict(achieved_goal:Box(3,), desired_goal:Box(3,), observation:Box(19,))
+Action space: Box(5,)
+One simulation step completed.
+Number of values returned by step(): 4
+Environment closed.
+Loaded EGL 1.5 after reload.
+GL_VENDOR=Mesa
+GL_RENDERER=llvmpipe (LLVM 21.1.8, 256 bits)
+GL_VERSION=4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+GL_SHADING_LANGUAGE_VERSION=4.50
+Version = 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+Vendor = Mesa
+Renderer = llvmpipe (LLVM 21.1.8, 256 bits)
+Destroy EGL OpenGL window.

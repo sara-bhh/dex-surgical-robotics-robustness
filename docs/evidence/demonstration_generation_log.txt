@@ -1,0 +1,454 @@
+pybullet build time: Jan 29 2025 23:19:57
+startThreads creating 1 threads.
+starting thread 0
+started thread 0 
+argc=2
+argv[0] = --unused
+argv[1] = --start_demo_name=Physics Server
+ExampleBrowserThreadFunc started
+X11 functions dynamically loaded using dlopen/dlsym OK!
+X11 functions dynamically loaded using dlopen/dlsym OK!
+Creating context
+Created GL 3.3 context
+Direct GLX rendering context obtained
+Making context current
+GL_VENDOR=Mesa
+GL_RENDERER=llvmpipe (LLVM 21.1.8, 256 bits)
+GL_VERSION=4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+GL_SHADING_LANGUAGE_VERSION=4.50
+pthread_getconcurrency()=0
+Version = 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+Vendor = Mesa
+Renderer = llvmpipe (LLVM 21.1.8, 256 bits)
+b3Printf: Selected demo: Physics Server
+startThreads creating 1 threads.
+starting thread 0
+started thread 0 
+MotionThreadFunc thread started
+ven = Mesa
+ven = Mesa
+~/miniforge3/envs/dex/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+Reset!
+
+ITERATION NUMBER  0
+Timesteps to finish: 36
+Episode time used: 1.67s
+
+ITERATION NUMBER  1
+Timesteps to finish: 41
+Episode time used: 2.12s
+
+ITERATION NUMBER  2
+Timesteps to finish: 40
+Episode time used: 2.21s
+
+ITERATION NUMBER  3
+Timesteps to finish: 37
+Episode time used: 1.87s
+
+ITERATION NUMBER  4
+Timesteps to finish: 45
+Episode time used: 2.15s
+
+ITERATION NUMBER  5
+Timesteps to finish: 38
+Episode time used: 2.07s
+
+ITERATION NUMBER  6
+Timesteps to finish: 44
+Episode time used: 2.07s
+
+ITERATION NUMBER  7
+Timesteps to finish: 39
+Episode time used: 1.81s
+
+ITERATION NUMBER  8
+Timesteps to finish: 38
+Episode time used: 1.58s
+
+ITERATION NUMBER  9
+Timesteps to finish: 39
+Episode time used: 1.95s
+
+ITERATION NUMBER  10
+Timesteps to finish: 46
+Episode time used: 1.74s
+
+ITERATION NUMBER  11
+Timesteps to finish: 42
+Episode time used: 1.92s
+
+ITERATION NUMBER  12
+Timesteps to finish: 40
+Episode time used: 1.99s
+
+ITERATION NUMBER  13
+Timesteps to finish: 40
+Episode time used: 1.89s
+
+ITERATION NUMBER  14
+Timesteps to finish: 36
+Episode time used: 1.84s
+
+ITERATION NUMBER  15
+Timesteps to finish: 37
+Episode time used: 1.84s
+
+ITERATION NUMBER  16
+Timesteps to finish: 37
+Episode time used: 2.13s
+
+ITERATION NUMBER  17
+Timesteps to finish: 35
+Episode time used: 1.97s
+
+ITERATION NUMBER  18
+Timesteps to finish: 46
+Episode time used: 2.17s
+
+ITERATION NUMBER  19
+Timesteps to finish: 44
+Episode time used: 1.74s
+
+ITERATION NUMBER  20
+Timesteps to finish: 36
+Episode time used: 1.94s
+
+ITERATION NUMBER  21
+Timesteps to finish: 38
+Episode time used: 2.05s
+
+ITERATION NUMBER  22
+Timesteps to finish: 43
+Episode time used: 1.82s
+
+ITERATION NUMBER  23
+Timesteps to finish: 42
+Episode time used: 1.83s
+
+ITERATION NUMBER  24
+Timesteps to finish: 39
+Episode time used: 1.96s
+
+ITERATION NUMBER  25
+Timesteps to finish: 42
+Episode time used: 1.74s
+
+ITERATION NUMBER  26
+Timesteps to finish: 41
+Episode time used: 1.93s
+
+ITERATION NUMBER  27
+Timesteps to finish: 41
+Episode time used: 1.75s
+
+ITERATION NUMBER  28
+Timesteps to finish: 42
+Episode time used: 1.89s
+
+ITERATION NUMBER  29
+Timesteps to finish: 39
+Episode time used: 1.88s
+
+ITERATION NUMBER  30
+Timesteps to finish: 46
+Episode time used: 2.86s
+
+ITERATION NUMBER  31
+Timesteps to finish: 43
+Episode time used: 2.00s
+
+ITERATION NUMBER  32
+Timesteps to finish: 43
+Episode time used: 1.90s
+
+ITERATION NUMBER  33
+Timesteps to finish: 39
+Episode time used: 1.44s
+
+ITERATION NUMBER  34
+Timesteps to finish: 44
+Episode time used: 1.62s
+
+ITERATION NUMBER  35
+Timesteps to finish: 38
+Episode time used: 1.44s
+
+ITERATION NUMBER  36
+Timesteps to finish: 36
+Episode time used: 1.26s
+
+ITERATION NUMBER  37
+Timesteps to finish: 46
+Episode time used: 1.58s
+
+ITERATION NUMBER  38
+Timesteps to finish: 41
+Episode time used: 1.30s
+
+ITERATION NUMBER  39
+Timesteps to finish: 37
+Episode time used: 1.33s
+
+ITERATION NUMBER  40
+Timesteps to finish: 42
+Episode time used: 1.55s
+
+ITERATION NUMBER  41
+Timesteps to finish: 38
+Episode time used: 1.70s
+
+ITERATION NUMBER  42
+Timesteps to finish: 45
+Episode time used: 1.36s
+
+ITERATION NUMBER  43
+Timesteps to finish: 43
+Episode time used: 1.64s
+
+ITERATION NUMBER  44
+Timesteps to finish: 41
+Episode time used: 1.56s
+
+ITERATION NUMBER  45
+Timesteps to finish: 42
+Episode time used: 1.25s
+
+ITERATION NUMBER  46
+Timesteps to finish: 44
+Episode time used: 1.34s
+
+ITERATION NUMBER  47
+Timesteps to finish: 37
+Episode time used: 1.71s
+
+ITERATION NUMBER  48
+Timesteps to finish: 40
+Episode time used: 1.30s
+
+ITERATION NUMBER  49
+Timesteps to finish: 35
+Episode time used: 1.20s
+
+ITERATION NUMBER  50
+Timesteps to finish: 39
+Episode time used: 1.31s
+
+ITERATION NUMBER  51
+Timesteps to finish: 45
+Episode time used: 1.37s
+
+ITERATION NUMBER  52
+Timesteps to finish: 45
+Episode time used: 1.30s
+
+ITERATION NUMBER  53
+Timesteps to finish: 36
+Episode time used: 1.05s
+
+ITERATION NUMBER  54
+Timesteps to finish: 46
+Episode time used: 1.53s
+
+ITERATION NUMBER  55
+Timesteps to finish: 41
+Episode time used: 1.15s
+
+ITERATION NUMBER  56
+Timesteps to finish: 45
+Episode time used: 1.18s
+
+ITERATION NUMBER  57
+Timesteps to finish: 45
+Episode time used: 1.14s
+
+ITERATION NUMBER  58
+Timesteps to finish: 46
+Episode time used: 1.33s
+
+ITERATION NUMBER  59
+Timesteps to finish: 38
+Episode time used: 1.05s
+
+ITERATION NUMBER  60
+Timesteps to finish: 39
+Episode time used: 1.23s
+
+ITERATION NUMBER  61
+Timesteps to finish: 44
+Episode time used: 1.12s
+
+ITERATION NUMBER  62
+Timesteps to finish: 41
+Episode time used: 1.07s
+
+ITERATION NUMBER  63
+Timesteps to finish: 41
+Episode time used: 1.11s
+
+ITERATION NUMBER  64
+Timesteps to finish: 42
+Episode time used: 1.05s
+
+ITERATION NUMBER  65
+Timesteps to finish: 43
+Episode time used: 1.15s
+
+ITERATION NUMBER  66
+Timesteps to finish: 44
+Episode time used: 1.17s
+
+ITERATION NUMBER  67
+Timesteps to finish: 43
+Episode time used: 1.35s
+
+ITERATION NUMBER  68
+Timesteps to finish: 42
+Episode time used: 1.13s
+
+ITERATION NUMBER  69
+Timesteps to finish: 39
+Episode time used: 1.24s
+
+ITERATION NUMBER  70
+Timesteps to finish: 44
+Episode time used: 1.34s
+
+ITERATION NUMBER  71
+Timesteps to finish: 44
+Episode time used: 1.17s
+
+ITERATION NUMBER  72
+Timesteps to finish: 44
+Episode time used: 1.69s
+
+ITERATION NUMBER  73
+Timesteps to finish: 37
+Episode time used: 1.33s
+
+ITERATION NUMBER  74
+Timesteps to finish: 38
+Episode time used: 1.27s
+
+ITERATION NUMBER  75
+Timesteps to finish: 38
+Episode time used: 1.28s
+
+ITERATION NUMBER  76
+Timesteps to finish: 41
+Episode time used: 1.00s
+
+ITERATION NUMBER  77
+Timesteps to finish: 43
+Episode time used: 1.09s
+
+ITERATION NUMBER  78
+Timesteps to finish: 41
+Episode time used: 0.93s
+
+ITERATION NUMBER  79
+Timesteps to finish: 44
+Episode time used: 1.11s
+
+ITERATION NUMBER  80
+Timesteps to finish: 40
+Episode time used: 1.33s
+
+ITERATION NUMBER  81
+Timesteps to finish: 35
+Episode time used: 1.04s
+
+ITERATION NUMBER  82
+Timesteps to finish: 42
+Episode time used: 1.26s
+
+ITERATION NUMBER  83
+Timesteps to finish: 36
+Episode time used: 1.16s
+
+ITERATION NUMBER  84
+Timesteps to finish: 46
+Episode time used: 1.11s
+
+ITERATION NUMBER  85
+Timesteps to finish: 46
+Episode time used: 1.20s
+
+ITERATION NUMBER  86
+Timesteps to finish: 36
+Episode time used: 1.13s
+
+ITERATION NUMBER  87
+Timesteps to finish: 43
+Episode time used: 1.10s
+
+ITERATION NUMBER  88
+Timesteps to finish: 42
+Episode time used: 1.01s
+
+ITERATION NUMBER  89
+Timesteps to finish: 44
+Episode time used: 1.02s
+
+ITERATION NUMBER  90
+Timesteps to finish: 44
+Episode time used: 1.26s
+
+ITERATION NUMBER  91
+Timesteps to finish: 39
+Episode time used: 1.04s
+
+ITERATION NUMBER  92
+Timesteps to finish: 38
+Episode time used: 1.05s
+
+ITERATION NUMBER  93
+Timesteps to finish: 37
+Episode time used: 0.89s
+
+ITERATION NUMBER  94
+Timesteps to finish: 39
+Episode time used: 1.28s
+
+ITERATION NUMBER  95
+Timesteps to finish: 38
+Episode time used: 1.13s
+
+ITERATION NUMBER  96
+Timesteps to finish: 46
+Episode time used: 1.11s
+
+ITERATION NUMBER  97
+Timesteps to finish: 44
+Episode time used: 1.36s
+
+ITERATION NUMBER  98
+Timesteps to finish: 37
+Episode time used: 1.10s
+
+ITERATION NUMBER  99
+Timesteps to finish: 42
+Episode time used: 1.17s
+
+Saved data at: ~/DEX/SurRoL/surrol/data/demo
+Time used: 2.0m, 53.8s
+
+Trials: 100/100
+numActiveThreads = 0
+stopping threads
+Thread with taskId 0 exiting
+Thread TERMINATED
+destroy semaphore
+semaphore destroyed
+destroy main semaphore
+main semaphore destroyed
+finished
+numActiveThreads = 0
+btShutDownExampleBrowser stopping threads
+Thread with taskId 0 exiting
+Thread TERMINATED
+destroy semaphore
+semaphore destroyed
+destroy main semaphore
+main semaphore destroyed

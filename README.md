@@ -1,153 +1,123 @@
-# DEX: Demonstration-Guided RL with Efficient Exploration for Task Automation of Surgical Robot
-This is the official PyTorch implementation of the paper "**Demonstration-Guided Reinforcement Learning with
-Efficient Exploration for Task Automation of Surgical Robot**" (ICRA 2023). 
-<p align="left">
-  <img width="98%" src="docs/resources/dex_teaser.png">
-</p>
+# Robustness of Demonstration-Guided Reinforcement Learning
+## Application to Surgical Robot Manipulation
 
-# Prerequisites
-* Ubuntu 18.04
-* Python 3.7+
+### Project Overview
 
+This project investigates the robustness of demonstration-guided
+reinforcement learning in simulated surgical robot manipulation.
 
-# Installation Instructions
+The study uses Demonstration-guided EXploration (DEX) and the
+SurRoL simulation environment, focusing on the NeedlePick-v0 task.
 
-1. Clone this repository.
-```bash
-git clone --recursive https://github.com/med-air/DEX.git
-cd DEX
-```
+### Research Question
 
-2. Create a virtual environment
-```bash
-conda create -n dex python=3.8
-conda activate dex
-```
+To what extent does corruption of expert guidance actions affect
+the task success rate, sample efficiency and training stability
+of demonstration-guided reinforcement learning in simulated
+surgical needle manipulation?
 
-3. Install packages
+### Original Research
 
-```bash
-pip3 install -e SurRoL/	# install surrol environments
-pip3 install -r requirements.txt
-pip3 install -e .
-```
+This project builds upon:
 
-4. Then add one line of code at the top of `gym/gym/envs/__init__.py` to register SurRoL tasks:
+Huang et al. (2023), Demonstration-Guided Reinforcement Learning
+with Efficient Exploration for Task Automation of Surgical Robot,
+ICRA 2023.
 
-```python
-# directory: anaconda3/envs/dex/lib/python3.8/site-packages/
-import surrol.gym
-```
+- Paper: https://arxiv.org/abs/2302.09772
+- DEX: https://github.com/med-air/DEX
+- SurRoL: https://github.com/med-air/SurRoL
 
-# Usage
-Commands for DEX and all baselines. Results will be logged to WandB. Before running the commands below, please change the wandb entity in [```train.yaml```](dex/configs/train.yaml#L26) to match your account.
+Original DEX commit:
+0307c64ff037d4de85eadf325ac542dfa938b265
 
-We collect demonstration data via the scripted controllers provided by SurRoL. Take the NeedlePick task as example:
-```bash
-mkdir SurRoL/surrol/data/demo
-python SurRoL/surrol/data/data_generation.py --env NeedlePick-v0 
-```
-## Training Commands 
+Original SurRoL commit:
+b0b7068e825fdb9b6872c92b4428829dece64472
 
-- Train **DEX**:
-```bash
-python3 train.py task=NeedlePick-v0 agent=dex use_wb=True
-```
+### Proposed Contribution
 
-- Train **SAC**:
-```bash
-python3 train.py task=NeedlePick-v0 agent=sac use_wb=True
-```
+The proposed contribution investigates controlled corruption
+of propagated expert guidance actions under matched experimental
+conditions.
 
-- Train **DDPG**:
-```bash
-python3 train.py task=NeedlePick-v0 agent=ddpg use_wb=True
-```
+The original demonstration dataset will remain unchanged.
 
-- Train **DDPGBC**:
-```bash
-python3 train.py task=NeedlePick-v0 agent=ddpgbc use_wb=True
-```
+The contribution has not yet been implemented.
 
-- Train **CoL**:
-```bash
-python3 train.py task=NeedlePick-v0 agent=col use_wb=True
-```
+### Experimental Environment
 
-- Train **AMP**:
-```bash
-python3 train.py task=NeedlePick-v0 agent=amp use_wb=True
-```
+- Operating system: Windows 11 with Ubuntu through WSL2
+- Processor: Intel Core i7-1355U
+- RAM: 16 GB
+- Graphics: Intel Iris Xe
+- Training device: CPU
+- Python: 3.8.20
+- Gym: 0.15.6
+- PyTorch: 2.4.1
+- PyBullet: 3.2.7
 
-- Train **AWAC**:
-```bash
-python3 train.py task=NeedlePick-v0 agent=awac use_wb=True
-```
+### Initial Baseline Pilot
 
-- Train **SQIL**:
-```bash
-python3 train.py task=NeedlePick-v0 agent=sqil use_wb=True
-```
+The original DEX training pipeline was tested using 3,000
+environment training steps and 100 expert demonstrations.
 
-Again, all commands can be run on other surgical tasks by replacing NeedlePick with the respective environment in the commands (for both demo collection and RL training).
+| Metric | Result |
+|---|---|
+| Training steps | 3000 |
+| Training episodes | 60 |
+| Configured random seed | 1 |
+| Wall-clock runtime | 207.329 seconds |
+| Final evaluation success rate | 0% |
+| Final mean evaluation return | -50 |
 
-We also implement synchronous parallelization of RL training, e.g., launch 4 parallel training processes:
-```
-mpirun -np 4 python -m train agent=dex task=NeedlePick-v0 use_wb=True
-```
-It should be noted that parallel training will lead to inconsistent performance, which require hyperparameters tuning.
+The pilot verified that CPU-based training is operational.
+However, meaningful task learning has not yet been demonstrated.
 
-## Evaluation Commands
-We also provide a script for evaluate the saved model. The directory of the to-be-evaluated model should be included in the configuration file [```eval.yaml```](dex/configs/eval.yaml), where the checkpoint is specified by `ckpt_episode`. For instance:
-- Eval model trained by **DEX** in NeedlePick-v0:
-```bash
-python3 eval.py task=NeedlePick-v0 agent=dex ckpt_episode=latest
-```
+### Repository Structure
 
-# Starting to Modify the Code
-## Modifying the hyperparameters
-The default hyperparameters are defined in `dex/configs`, where [```train.yaml```](dex/configs/train.yaml) defines the experiment settings and YAML file in the directory [```agent```](dex/configs/agent) defines the hyperparameters of each method. Modifications to these parameters can be directly defined in the experiment or agent config files, or passed through the terminal command. For example:
-```bash
-python3 train.py task=NeedleRegrasp-v0 agent=dex use_wb=True batch_size=256 agent.aux_weight=10
-```
-## Adding a new RL algorithm
-The core RL algorithms are implemented within the `BaseAgent` class. For adding a new algorithm, a new file needs to be created in
-`dex/agents` and [```BaseAgent```](dex/agents/base.py#L8) needs to be subclassed. In particular, any required
-networks (actor, critic etc) need to be constructed and the `update(...)` function and `get_action(...)` needs to be overwritten. For an example, 
-see the DDPGBC implementation in [```DDPGBC```](dex/agents/ddpgbc.py#L7). When implementation is done, a registration is needed in [```factory.py```](dex/agents/factory.py) and a config file should also be made in [```agent```](dex/configs/agent) to specify the model parameters. 
+- dex/: inherited DEX implementation
+- SurRoL/: pinned surgical simulation submodule
+- configs/: experimental configurations
+- scripts/: reproduction and analysis scripts
+- results/: experimental results
+- docs/: supporting documentation and evidence
+- figures/: research figures
 
-## Transfering to other simulation platform
-Our code is designed for standard goal-conditioned gym-based environments and can be easily transfered to other platform if provide the same interfaces (e.g., OpenAI gym fetch). If no similar interface is provided, some modifications should be made to make it compatible, e.g., replay buffer and sampling utilities. We will make our code more generalizable in the future.
+### Reproduction
 
-# Code Navigation
+The original installation instructions are retained in
+docs/ORIGINAL_DEX_README.md.
 
-```
-dex
-  |- agents                # implements core algorithms in agent classes
-  |- components            # reusable infrastructure for model training
-  |    |- checkpointer.py  # handles saving + loading of model checkpoints
-  |    |- normalizer.py    # normalizer for vectorized input
-  |    |- logger.py        # implements core logging functionality using wandB
-  |
-  |- configs               # experiment configs 
-  |    |- train.yaml       # configs for rl training
-  |    |- eval.yaml        # configs for rl evaluation
-  |    |- agent            # configs for each algorithm (dex, ddpg, ddpgbc, etc.)
-  |
-  |- modules               # reusable architecture components
-  |    |- critic.py        # basic critic implementations (eg MLP-based critic)
-  |    |- distributions.py # pytorch distribution utils for density model
-  |    |- policy.py    	   # basic actor implementations
-  |    |- replay_buffer.py # her replay buffer with future sampling strategy
-  |    |- sampler.py       # rollout sampler for collecting experience
-  |    |- subnetworks.py   # basic networks
-  |
-  |- trainers              # main model training script, builds all components + runs training loop and logging
-  |
-  |- utils                 # general and rl utilities, pytorch / visualization utilities etc
-  |- train.py              # experiment launcher
-  |- eval.py               # evaluation launcher
-```
+After configuring the environment and generating the required
+100 NeedlePick demonstrations, the initial pilot configuration
+can be run using:
 
-# Contact
-For any questions, please feel free to email taou.cs13@gmail.com.
+    bash scripts/run_pilot_01.sh
+
+Complete installation and reproduction instructions will be
+expanded as the research progresses.
+
+### Project Status
+
+- Simulation installation and verification: Complete
+- Expert demonstration generation and validation: Complete
+- Initial CPU training pilot: Complete
+- Meaningful baseline reproduction: In progress
+- Expert guidance corruption: Planned
+- Controlled experiments: Planned
+- Final analysis: Planned
+
+### Attribution and Licensing
+
+The inherited DEX and SurRoL implementations are distributed
+under their respective MIT licences.
+
+Original copyright and licence notices are retained.
+
+The original implementation remains attributed to its authors.
+The proposed robustness investigation represents the intended
+coursework contribution.
+
+This repository is an ongoing academic research project.
+It does not establish clinical safety or validate performance
+on physical surgical robots.

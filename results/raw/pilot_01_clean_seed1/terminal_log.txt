@@ -1,0 +1,53 @@
+pybullet build time: Jan 29 2025 23:19:57
+EGL device choice: -1 of 2.
+libEGL warning: failed to open /dev/dri/renderD128: Permission denied
+
+libEGL warning: failed to open /dev/dri/renderD128: Permission denied
+
+libEGL warning: failed to open /dev/dri/card0: Permission denied
+
+Loaded EGL 1.5 after reload.
+GL_VENDOR=Mesa
+GL_RENDERER=llvmpipe (LLVM 21.1.8, 256 bits)
+GL_VERSION=4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+GL_SHADING_LANGUAGE_VERSION=4.50
+Version = 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+Vendor = Mesa
+Renderer = llvmpipe (LLVM 21.1.8, 256 bits)
+~/miniforge3/envs/dex/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+[36m[2026-12-01 20:36:03,757][34m[dex][32m[INFO] - [37mSetup done[0m
+[36m[2026-12-01 20:36:03,759][34m[dex][32m[INFO] - [37mStarting training[0m
+ven = Mesa
+ven = Mesa
+[36m[2026-12-01 20:36:28,652][34m[dex][32m[INFO] - [37m| eval           | F: 500 | S: 500 | E: 10 | L: 50 | R: -50.0000 | T: 0:00:00[0m
+[36m[2026-12-01 20:36:53,806][34m[dex][32m[INFO] - [37m| eval           | F: 1000 | S: 1000 | E: 20 | L: 50 | R: -50.0000 | T: 0:00:00[0m
+[36m[2026-12-01 20:36:53,814][34m[dex][32m[INFO] - [37mSave checkpoint to ~/RL_Coursework/results/pilot_01_clean_seed1_ylXsgd/model/weights_ep20.pth[0m
+[36m[2026-12-01 20:36:55,460][34m[dex][32m[INFO] - [37m| train          | F: 1050 | S: 1050 | E: 21 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 30.3983 | T: 0:00:51 | ETA: 0:01:05[0m
+[36m[2026-12-01 20:37:01,911][34m[dex][32m[INFO] - [37m| train          | F: 1200 | S: 1200 | E: 24 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 25.1662 | T: 0:00:58 | ETA: 0:01:13[0m
+[36m[2026-12-01 20:37:07,013][34m[dex][32m[INFO] - [37m| train          | F: 1350 | S: 1350 | E: 27 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 29.3728 | T: 0:01:03 | ETA: 0:00:57[0m
+[36m[2026-12-01 20:37:12,456][34m[dex][32m[INFO] - [37m| train          | F: 1500 | S: 1500 | E: 30 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 27.8032 | T: 0:01:08 | ETA: 0:00:55[0m
+[36m[2026-12-01 20:37:31,769][34m[dex][32m[INFO] - [37m| eval           | F: 1500 | S: 1500 | E: 30 | L: 50 | R: -50.0000 | T: 0:00:00[0m
+[36m[2026-12-01 20:37:37,171][34m[dex][32m[INFO] - [37m| train          | F: 1650 | S: 1650 | E: 33 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 24.8025 | T: 0:01:33 | ETA: 0:00:56[0m
+[36m[2026-12-01 20:37:42,317][34m[dex][32m[INFO] - [37m| train          | F: 1800 | S: 1800 | E: 36 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 33.6133 | T: 0:01:38 | ETA: 0:00:37[0m
+[36m[2026-12-01 20:37:47,980][34m[dex][32m[INFO] - [37m| train          | F: 1950 | S: 1950 | E: 39 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 25.0082 | T: 0:01:44 | ETA: 0:00:43[0m
+[36m[2026-12-01 20:38:08,017][34m[dex][32m[INFO] - [37m| eval           | F: 2000 | S: 2000 | E: 40 | L: 50 | R: -50.0000 | T: 0:00:00[0m
+[36m[2026-12-01 20:38:08,029][34m[dex][32m[INFO] - [37mSave checkpoint to ~/RL_Coursework/results/pilot_01_clean_seed1_ylXsgd/model/weights_ep40.pth[0m
+[36m[2026-12-01 20:38:11,415][34m[dex][32m[INFO] - [37m| train          | F: 2100 | S: 2100 | E: 42 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 29.6282 | T: 0:02:07 | ETA: 0:00:32[0m
+[36m[2026-12-01 20:38:16,957][34m[dex][32m[INFO] - [37m| train          | F: 2250 | S: 2250 | E: 45 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 25.9288 | T: 0:02:13 | ETA: 0:00:30[0m
+[36m[2026-12-01 20:38:22,403][34m[dex][32m[INFO] - [37m| train          | F: 2400 | S: 2400 | E: 48 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 25.8246 | T: 0:02:18 | ETA: 0:00:25[0m
+[36m[2026-12-01 20:38:43,563][34m[dex][32m[INFO] - [37m| eval           | F: 2500 | S: 2500 | E: 50 | L: 50 | R: -50.0000 | T: 0:00:00[0m
+[36m[2026-12-01 20:38:45,390][34m[dex][32m[INFO] - [37m| train          | F: 2550 | S: 2550 | E: 51 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 27.4018 | T: 0:02:41 | ETA: 0:00:18[0m
+[36m[2026-12-01 20:38:50,794][34m[dex][32m[INFO] - [37m| train          | F: 2700 | S: 2700 | E: 54 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 25.8443 | T: 0:02:47 | ETA: 0:00:13[0m
+[36m[2026-12-01 20:38:56,000][34m[dex][32m[INFO] - [37m| train          | F: 2850 | S: 2850 | E: 57 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 25.5800 | T: 0:02:52 | ETA: 0:00:07[0m
+[36m[2026-12-01 20:39:01,497][34m[dex][32m[INFO] - [37m| train          | F: 3000 | S: 3000 | E: 60 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 27.6239 | T: 0:02:57 | ETA: 0:00:01[0m
+[36m[2026-12-01 20:39:19,674][34m[dex][32m[INFO] - [37m| eval           | F: 3000 | S: 3000 | E: 60 | L: 50 | R: -50.0000 | T: 0:00:00[0m
+[36m[2026-12-01 20:39:19,679][34m[dex][32m[INFO] - [37mSave checkpoint to ~/RL_Coursework/results/pilot_01_clean_seed1_ylXsgd/model/weights_ep60.pth[0m
+Destroy EGL OpenGL window.
+Exception ignored in: <function SurRoLEnv.__del__ at 0x75fb73cbe5e0>
+Traceback (most recent call last):
+  File "~/DEX/SurRoL/surrol/gym/surrol_env.py", line 238, in __del__
+    self.close()
+  File "~/DEX/SurRoL/surrol/gym/surrol_env.py", line 143, in close
+    p.disconnect()
+pybullet.error: Not connected to physics server.
