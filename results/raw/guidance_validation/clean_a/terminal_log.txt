@@ -1,0 +1,43 @@
+pybullet build time: Jan 29 2025 23:19:57
+EGL device choice: -1 of 2.
+libEGL warning: failed to open /dev/dri/renderD128: Permission denied
+
+libEGL warning: failed to open /dev/dri/renderD128: Permission denied
+
+libEGL warning: failed to open /dev/dri/card0: Permission denied
+
+Loaded EGL 1.5 after reload.
+GL_VENDOR=Mesa
+GL_RENDERER=llvmpipe (LLVM 21.1.8, 256 bits)
+GL_VERSION=4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+GL_SHADING_LANGUAGE_VERSION=4.50
+Version = 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+Vendor = Mesa
+Renderer = llvmpipe (LLVM 21.1.8, 256 bits)
+/home/sara479/miniforge3/envs/dex/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+[36m[2026-12-18 16:52:02,707][34m[dex][32m[INFO] - [37mSetup done[0m
+[36m[2026-12-18 16:52:02,708][34m[dex][32m[INFO] - [37mStarting training[0m
+ven = Mesa
+ven = Mesa
+[36m[2026-12-18 16:52:17,524][34m[dex][32m[INFO] - [37m| eval           | F: 500 | S: 500 | E: 10 | L: 50 | R: -50.0000 | T: 0:00:00[0m
+[36m[2026-12-18 16:52:30,722][34m[dex][32m[INFO] - [37m| eval           | F: 1000 | S: 1000 | E: 20 | L: 50 | R: -50.0000 | T: 0:00:00[0m
+[36m[2026-12-18 16:52:34,213][34m[dex][32m[INFO] - [37m| train          | F: 1100 | S: 1100 | E: 22 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 25.3975 | T: 0:00:31 | ETA: 0:00:17[0m
+[36m[2026-12-18 16:52:38,227][34m[dex][32m[INFO] - [37m| train          | F: 1200 | S: 1200 | E: 24 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 25.9452 | T: 0:00:35 | ETA: 0:00:13[0m
+[36m[2026-12-18 16:52:41,745][34m[dex][32m[INFO] - [37m| train          | F: 1300 | S: 1300 | E: 26 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 30.1950 | T: 0:00:39 | ETA: 0:00:08[0m
+[36m[2026-12-18 16:52:45,466][34m[dex][32m[INFO] - [37m| train          | F: 1400 | S: 1400 | E: 28 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 27.2244 | T: 0:00:42 | ETA: 0:00:05[0m
+[36m[2026-12-18 16:52:49,163][34m[dex][32m[INFO] - [37m| train          | F: 1500 | S: 1500 | E: 30 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 28.0779 | T: 0:00:46 | ETA: 0:00:01[0m
+[36m[2026-12-18 16:52:56,957][34m[dex][32m[INFO] - [37m| eval           | F: 1500 | S: 1500 | E: 30 | L: 50 | R: -50.0000 | T: 0:00:00[0m
+[36m[2026-12-18 16:52:56,965][34m[dex][32m[INFO] - [37mSave checkpoint to /home/sara479/DEX/results/runs/guidance_validation_D0o4uY/clean_a/model/weights_ep30.pth[0m
+Destroy EGL OpenGL window.
+Exception ignored in: <function SurRoLEnv.__del__ at 0x78996d5b3280>
+Traceback (most recent call last):
+  File "/home/sara479/DEX/SurRoL/surrol/gym/surrol_env.py", line 238, in __del__
+    self.close()
+  File "/home/sara479/DEX/SurRoL/surrol/gym/surrol_env.py", line 143, in close
+    p.disconnect()
+pybullet.error: Not connected to physics server.
+
+real	1m3.413s
+user	3m27.553s
+sys	1m48.112s

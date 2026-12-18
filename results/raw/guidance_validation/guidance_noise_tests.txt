@@ -1,0 +1,15 @@
+PASS: Zero noise preserves original guidance exactly
+PASS: Non-zero noise changes propagated guidance
+PASS: Global PyTorch RNG remains unchanged
+PASS: Identical noise seeds reproduce perturbations
+PASS: Different seeds generate different perturbations
+PASS: Corrupted guidance is correctly clipped
+PASS: Original demonstration actions remain unchanged
+
+===== NOISE SEVERITY CHECK =====
+Sigma=0.00 | Mean error=0.000000 | Measured std=0.000000 | MSE=0.000000
+Sigma=0.05 | Mean error=-0.001508 | Measured std=0.051537 | MSE=0.002654
+Sigma=0.10 | Mean error=-0.003015 | Measured std=0.103073 | MSE=0.010617
+Sigma=0.20 | Mean error=-0.006030 | Measured std=0.206146 | MSE=0.042466
+
+ALL GUIDANCE NOISE TESTS PASSED

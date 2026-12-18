@@ -15,6 +15,18 @@ class DEX(DDPGBC):
     ):
         super().__init__(env_params, sampler, agent_cfg)
         self.k = agent_cfg.k
+
+        self.guidance_noise_std = float(agent_cfg.guidance_noise_std)
+
+        if not np.isfinite(self.guidance_noise_std) or self.guidance_noise_std < 0:
+            raise ValueError("Guidance noise standard deviation must be finite and non-negative.")
+
+        self.guidance_generator = torch.Generator(
+            device=torch.device(self.device)
+        )
+        self.guidance_generator.manual_seed(
+            200000 + int(agent_cfg.guidance_noise_seed)
+        )
     
     def get_samples(self, replay_buffer):
         '''Addtionally sample next action for guidance propagation'''
@@ -115,6 +127,21 @@ class DEX(DDPGBC):
         topk_actions = torch.ones_like(action_demo)
         for i in range(topk_actions.size(0)):
             topk_actions[i] = torch.mm(topk_weight[i].unsqueeze(0), action_demo[topk_indices[i]]).squeeze(0)
-        return topk_actions
+        # Zero noise preserves the original DEX guidance exactly.
+        if self.guidance_noise_std == 0:
+            return topk_actions
+
+        noise = self.guidance_noise_std * torch.randn(
+            topk_actions.shape,
+            generator=self.guidance_generator,
+            device=topk_actions.device,
+            dtype=topk_actions.dtype
+        )
+
+        return torch.clamp(
+            topk_actions + noise,
+            -float(self.max_action),
+            float(self.max_action)
+        )
 
         

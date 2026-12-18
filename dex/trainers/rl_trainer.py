@@ -1,7 +1,9 @@
 import copy
 import os
+import random
 
 import gym
+import numpy as np
 import torch
 
 from ..agents.factory import make_agent
@@ -20,6 +22,7 @@ from .base_trainer import BaseTrainer
 
 class RLTrainer(BaseTrainer):
     def _setup(self):
+        set_seed_everywhere(self.cfg.seed)
         self._setup_env()       # Environment
         self._setup_buffer()    # Relay buffer
         self._setup_agent()     # Agent
@@ -33,6 +36,12 @@ class RLTrainer(BaseTrainer):
     def _setup_env(self):
         self.train_env = gym.make(self.cfg.task)
         self.eval_env = gym.make(self.cfg.task)
+
+        seed = int(self.cfg.seed)
+        self.train_env.seed(seed)
+        self.train_env.action_space.seed(seed)
+        self.eval_env.seed(seed + 10000)
+        self.eval_env.action_space.seed(seed + 10000)
         self.env_params = get_env_params(self.train_env, self.cfg)
         
     def _setup_buffer(self):
@@ -173,9 +182,24 @@ class RLTrainer(BaseTrainer):
     def eval(self):
         '''Eval agent.'''
         eval_rollout_storage = RolloutStorage()
-        for _ in range(self.cfg.n_eval_episodes):
-            episode, _, env_steps = self.eval_sampler.sample_episode(is_train=False, render=True)
-            eval_rollout_storage.append(episode)
+        numpy_state = np.random.get_state()
+        python_state = random.getstate()
+
+        try:
+            for i in range(self.cfg.n_eval_episodes):
+                eval_seed = 100000 + 1000 * int(self.cfg.seed) + i
+                np.random.seed(eval_seed)
+                random.seed(eval_seed)
+                self.eval_env.seed(eval_seed)
+                self.eval_env.action_space.seed(eval_seed)
+
+                episode, _, env_steps = self.eval_sampler.sample_episode(
+                    is_train=False, render=True
+                )
+                eval_rollout_storage.append(episode)
+        finally:
+            np.random.set_state(numpy_state)
+            random.setstate(python_state)
         rollout_status = eval_rollout_storage.rollout_stats()
         if self.use_multiple_workers:
             rollout_status = mpi_gather_experience_rollots(rollout_status)

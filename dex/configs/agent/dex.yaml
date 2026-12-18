@@ -10,6 +10,10 @@ noise_eps: 0.1
 aux_weight: 5
 p_dist: 2
 k: 5
+
+# Coursework contribution: expert guidance corruption
+guidance_noise_std: 0.0
+guidance_noise_seed: ${seed}
 soft_target_tau: 0.005
 clip_obs: 200
 norm_clip: 5
