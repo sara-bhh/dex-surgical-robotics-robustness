@@ -1,0 +1,21 @@
+pybullet build time: Jan 29 2025 23:19:57
+EGL device choice: -1 of 2.
+libEGL warning: failed to open /dev/dri/renderD128: Permission denied
+
+libEGL warning: failed to open /dev/dri/renderD128: Permission denied
+
+libEGL warning: failed to open /dev/dri/card0: Permission denied
+
+Loaded EGL 1.5 after reload.
+GL_VENDOR=Mesa
+GL_RENDERER=llvmpipe (LLVM 21.1.8, 256 bits)
+GL_VERSION=4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+GL_SHADING_LANGUAGE_VERSION=4.50
+Version = 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+Vendor = Mesa
+Renderer = llvmpipe (LLVM 21.1.8, 256 bits)
+/home/sara479/miniforge3/envs/dex/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+[36m[2026-12-19 03:03:31,605][34m[dex][32m[INFO] - [37mSetup done[0m
+[36m[2026-12-19 03:03:31,606][34m[dex][32m[INFO] - [37mStarting training[0m
+[36m[2026-12-19 03:04:01,089][34m[dex][32m[INFO] - [37m| train          | F: 1500 | S: 1500 | E: 30 | L: 50 | R: -50.0000 | SR: 0.0000 | BS: 0 | FPS: 31.1369 | T: 0:00:29 | ETA: 0:25:59[0m
