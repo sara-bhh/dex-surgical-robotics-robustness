@@ -1,0 +1,13 @@
+{
+  "task": "NeedlePick-v0",
+  "training_seed": 1,
+  "guidance_noise_std": 0.05,
+  "checkpoint": "results/runs/formal_sigma0.05_seed1_uK5uMy/model/weights_ep1000.pth",
+  "checkpoint_sha256": "206dc00f5650bd4ae96c0819a36598199603282b3f71288f9f97f378f90637ed",
+  "training_steps": 50000,
+  "checkpoint_score": 0.9,
+  "evaluation_episodes": 20,
+  "video_fps": 10,
+  "exploration_noise": false,
+  "selection_rule": "First episode, first successful episode, first unsuccessful episode"
+}
