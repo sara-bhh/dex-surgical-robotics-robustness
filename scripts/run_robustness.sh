@@ -8,7 +8,7 @@ SEED="${1:?Provide a training seed}"
 SIGMA="${2:?Provide a guidance noise standard deviation}"
 
 case "$SEED" in
-    1|2|3) ;;
+    1|2|3|4|5) ;;
     *) echo "Invalid seed"; exit 1 ;;
 esac
 
