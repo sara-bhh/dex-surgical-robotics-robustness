@@ -13,7 +13,7 @@ case "$SEED" in
 esac
 
 case "$SIGMA" in
-    0.00|0.05|0.10|0.20) ;;
+    0.00|0.05|0.07|0.09|0.10|0.20) ;;
     *) echo "Invalid noise condition"; exit 1 ;;
 esac
 
