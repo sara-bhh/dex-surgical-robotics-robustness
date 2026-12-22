@@ -1,0 +1,12 @@
+{
+  "task": "NeedlePick-v0",
+  "training_seed": 5,
+  "guidance_noise_std": 0.0,
+  "training_steps": 50000,
+  "evaluation_episodes": 100,
+  "start_seed": 500000,
+  "end_seed": 500099,
+  "exploration_noise": false,
+  "checkpoint": "results/runs/formal_sigma0.00_seed5_x3layo/model/weights_ep1000.pth",
+  "checkpoint_sha256": "6c87dd46f315baaa9a6e3617f5a6eff4f3efc29649521592cc4562523a82b14c"
+}
