@@ -303,3 +303,21 @@ without repeating the original training experiments.
 
 The archived raw results remain sufficient to reproduce
 the quantitative analysis without model checkpoints.
+
+
+## Fresh Environment Reproducibility Validation
+
+The recorded software environment was recreated from a
+fresh public repository clone in a separate Conda
+environment on the original hardware.
+
+Simulation checks, guidance corruption tests and dataset
+integrity verification passed.
+
+Regenerated numerical analysis outputs were identical to
+the original archived results.
+
+See docs/evidence/fresh_environment_validation.txt.
+
+Independent hardware reproduction and complete model
+retraining were not performed.

@@ -78,8 +78,9 @@ Run the simulation smoke test:
     python scripts/needlepick_test.py
 
 The recorded environment was used successfully for the
-reported experiments. Recreation on an independent machine
-has not yet been verified.
+reported experiments. Recreation in a separate Conda environment on the
+original hardware was successfully verified.
+Independent hardware reproduction was not performed.
 
 Platform-specific graphics and system dependencies may
 require additional configuration.
@@ -288,3 +289,32 @@ without repeating the original training experiments.
 
 The archived raw results remain sufficient to reproduce
 the quantitative analysis without model checkpoints.
+
+
+## Fresh Environment Validation
+
+On 23 December 2026, the public coursework repository
+was cloned into a separate directory and its recorded
+software environment recreated in a separate Conda
+environment named dex_repro_test.
+
+DEX and SurRoL were installed successfully. Automatic
+Gym registration was configured using the documented
+SurRoL import modification.
+
+The demonstration checksum, simulation smoke test and
+all guidance corruption validation tests passed.
+
+The final six-condition training and extended evaluation
+analyses were regenerated. Their numerical output files
+were identical to the original archived analysis files.
+
+The transient-success figure was also regenerated.
+
+The validation was conducted on the original hardware.
+It did not involve retraining the 30 experimental models
+or reproducing their evaluation trajectories.
+
+Validation evidence is recorded in:
+
+    docs/evidence/fresh_environment_validation.txt
