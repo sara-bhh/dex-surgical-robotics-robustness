@@ -274,3 +274,32 @@ configuration files and experimental logs.
 
 I take responsibility for the implementation, interpretation,
 accuracy and scientific conclusions of the submitted work.
+
+## Trained Model Checkpoints
+
+The 30 validated final experimental model checkpoints
+are available in a separate archive:
+
+[Download DEX final checkpoints](https://imperiallondon-my.sharepoint.com/:u:/r/personal/sb1723_ic_ac_uk/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fsb1723%5Fic%5Fac%5Fuk%2FDocuments%2FRL%20Coursework%2FDEX%5Ffinal%5Fcheckpoints%2Ezip&parent=%2Fpersonal%2Fsb1723%5Fic%5Fac%5Fuk%2FDocuments%2FRL%20Coursework&share=cQoRmsO9S2LmRKL2FjfotPeeEgUDnmhQaSOiuwqXdCDs4Yz0pg)
+
+The archive contains the final trained weights, model
+configurations, run metadata and SHA-256 checksums.
+
+Access is restricted to authorised Imperial College London
+accounts through institutional OneDrive.
+
+The checkpoints are not included in the supplementary ZIP
+or Git repository.
+
+To restore the checkpoints, extract the archive into a fresh
+clone of the coursework repository.
+
+Verify checkpoint integrity from the repository root:
+
+    sha256sum -c checkpoint_checksums.txt
+
+The checkpoints allow evaluation of the trained policies
+without repeating the original training experiments.
+
+The archived raw results remain sufficient to reproduce
+the quantitative analysis without model checkpoints.
