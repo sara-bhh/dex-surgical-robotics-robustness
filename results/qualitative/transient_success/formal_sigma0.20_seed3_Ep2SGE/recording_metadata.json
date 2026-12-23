@@ -1,0 +1,20 @@
+{
+  "training_seed": 3,
+  "guidance_noise_std": 0.2,
+  "scenario_seed": 500000,
+  "episode_return": -46.0,
+  "first_success_step": 16,
+  "first_loss_of_success_step": 20,
+  "final_success": 0,
+  "selection_rule": "Median return among transient-success episodes",
+  "matched_original_trajectory": true,
+  "snapshot_steps": [
+    0,
+    10,
+    16,
+    20,
+    30,
+    40,
+    50
+  ]
+}
