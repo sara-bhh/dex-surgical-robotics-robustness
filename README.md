@@ -1,24 +1,19 @@
 # Robustness of Demonstration-Guided Reinforcement Learning
 ## Application to Surgical Robot Manipulation
 
-### Project Overview
+## Project Overview
 
-This project investigates the robustness of demonstration-guided
-reinforcement learning in simulated surgical robot manipulation.
+This research investigates the robustness of Demonstration-guided
+EXploration (DEX) under imperfect expert guidance in simulated
+surgical robot manipulation using the SurRoL NeedlePick-v0 task.
 
-The study uses Demonstration-guided EXploration (DEX) and the
-SurRoL simulation environment, focusing on the NeedlePick-v0 task.
+## Research Question
 
-### Research Question
+To what extent does corruption of propagated expert guidance actions
+affect task success, sample efficiency, training stability and
+within-episode behaviour?
 
-To what extent does corruption of expert guidance actions affect
-the task success rate, sample efficiency and training stability
-of demonstration-guided reinforcement learning in simulated
-surgical needle manipulation?
-
-### Original Research
-
-This project builds upon:
+## Original Research
 
 Huang et al. (2023), Demonstration-Guided Reinforcement Learning
 with Efficient Exploration for Task Automation of Surgical Robot,
@@ -34,90 +29,217 @@ Original DEX commit:
 Original SurRoL commit:
 b0b7068e825fdb9b6872c92b4428829dece64472
 
-### Proposed Contribution
+Coursework implementation commit:
+1da5f8a78dde22522f676dc3eadd2c63d06f5c9d
 
-The proposed contribution investigates controlled corruption
-of propagated expert guidance actions under matched experimental
-conditions.
+## Coursework Contribution
 
-The original demonstration dataset will remain unchanged.
+- Configurable Gaussian corruption of propagated guidance actions.
+- Dedicated random-number generation for guidance corruption.
+- Matched experimental comparisons across training seeds.
+- Extended evaluation on identical simulation scenarios.
+- Sample efficiency and training stability analysis.
+- Exploratory intermediate noise sensitivity analysis.
+- Within-episode behaviour and transient-success analysis.
 
-The contribution has not yet been implemented.
+Noise is applied after nearest-neighbour guidance selection.
+Perturbed guidance actions are clipped to the permitted action bounds.
 
-### Experimental Environment
+The original 100 expert demonstrations remain unchanged.
+Zero guidance noise preserves the original guidance actions.
 
-- Operating system: Windows 11 with Ubuntu through WSL2
-- Processor: Intel Core i7-1355U
-- RAM: 16 GB
-- Graphics: Intel Iris Xe
-- Training device: CPU
-- Python: 3.8.20
-- Gym: 0.15.6
-- PyTorch: 2.4.1
-- PyBullet: 3.2.7
+## Experimental Design
 
-### Initial Baseline Pilot
-
-The original DEX training pipeline was tested using 3,000
-environment training steps and 100 expert demonstrations.
-
-| Metric | Result |
+| Parameter | Setting |
 |---|---|
-| Training steps | 3000 |
-| Training episodes | 60 |
-| Configured random seed | 1 |
-| Wall-clock runtime | 207.329 seconds |
-| Final evaluation success rate | 0% |
-| Final mean evaluation return | -50 |
+| Environment | NeedlePick-v0 |
+| Algorithm | DEX |
+| Expert demonstrations | 100 |
+| Training steps per model | 50,000 |
+| Training seeds | 1, 2, 3, 4, 5 |
+| Primary noise conditions | 0.00, 0.05, 0.10, 0.20 |
+| Exploratory noise conditions | 0.07, 0.09 |
+| Training evaluation interval | 5,000 steps |
+| Training evaluation episodes | 20 per checkpoint |
+| Extended evaluation episodes | 100 per model |
+| Extended scenario seeds | 500000-500099 |
+| Episode horizon | 50 steps |
+| Evaluation exploration noise | Disabled |
+| Training device | CPU |
 
-The pilot verified that CPU-based training is operational.
-However, meaningful task learning has not yet been demonstrated.
+## Completed Experimental Scale
 
-### Repository Structure
+- 30 trained and validated models.
+- 1,500,000 environment training steps.
+- 300 training evaluation checkpoints.
+- 3,000 extended evaluation episodes.
+- 153,000 extended evaluation step records.
 
-- dex/: inherited DEX implementation
-- SurRoL/: pinned surgical simulation submodule
-- configs/: experimental configurations
-- scripts/: reproduction and analysis scripts
-- results/: experimental results
-- docs/: supporting documentation and evidence
-- figures/: research figures
+The primary experiment contains 20 models.
+The exploratory follow-up contains 10 additional models.
 
-### Reproduction
+The study represents a reduced-budget, single-task reproduction
+and extension rather than a complete reproduction of the
+published multi-task DEX study.
 
-The original installation instructions are retained in
+## Final Results
+
+Extended success rates are means and sample standard deviations
+across five independent training seeds.
+
+| Noise SD | Final success (%) | Mean return | Learning AUC | Transient success (%) |
+|---|---:|---:|---:|---:|
+| 0.00 | 82.8 +/- 8.35 | -24.32 | 0.4944 | 3.0 |
+| 0.05 | 86.6 +/- 4.34 | -22.42 | 0.5017 | 0.6 |
+| 0.07 | 85.8 +/- 6.87 | -22.23 | 0.5228 | 1.0 |
+| 0.09 | 80.6 +/- 15.66 | -24.48 | 0.5306 | 0.6 |
+| 0.10 | 75.6 +/- 8.26 | -26.21 | 0.4683 | 3.8 |
+| 0.20 | 73.0 +/- 16.32 | -26.83 | 0.4778 | 7.6 |
+
+Learning AUC is calculated over the observed evaluation
+checkpoints from 5,000 to 50,000 training steps.
+
+Transient success describes an episode that achieves the
+environment success criterion but finishes unsuccessfully.
+
+## Main Findings
+
+- Mild guidance corruption produced comparable or higher mean
+  final success than clean DEX.
+- Higher corruption produced lower mean final success.
+- Performance was sensitive to the training seed.
+- Noise SD 0.09 was the highest tested condition within the
+  exploratory five-percentage-point performance tolerance.
+- High corruption increased average transient success.
+- Late-training fluctuations did not exhibit a clear monotonic
+  relationship with noise intensity.
+
+All approximate paired 95% confidence intervals included zero.
+The observed differences therefore do not establish definitive
+improvements, deterioration or a precise robustness threshold.
+
+## Research Figures
+
+### Learning curves
+
+![Learning curves](figures/six_condition_training/learning_curves.png)
+
+### Final noise sensitivity
+
+![Noise sensitivity](figures/six_condition_evaluation/noise_sensitivity.png)
+
+### Paired uncertainty analysis
+
+![Paired sensitivity](figures/six_condition_evaluation/paired_noise_sensitivity.png)
+
+### Episode outcomes
+
+![Episode outcomes](figures/six_condition_evaluation/episode_outcomes.png)
+
+### Within-episode behaviour
+
+![Within-episode behaviour](figures/six_condition_evaluation/within_episode_behaviour.png)
+
+### Validated transient-success example
+
+![Transient success](figures/qualitative/transient_success_sequence.png)
+
+The selected simulation replay was validated against its original
+initial observation, rewards, success sequence and goal-distance
+trajectory.
+
+## Experimental Environment
+
+- Windows 11 with Ubuntu through WSL2
+- Intel Core i7-1355U
+- 16 GB RAM
+- Intel Iris Xe graphics
+- CPU training
+- Python 3.8.20
+- Gym 0.15.6
+- PyTorch 2.4.1
+- PyBullet 3.2.7
+
+## Repository Structure
+
+- dex/: DEX implementation and coursework changes.
+- SurRoL/: pinned surgical simulation submodule.
+- configs/: original and pilot configurations.
+- scripts/: training, evaluation and analysis scripts.
+- results/raw/: archived experimental data.
+- results/analysis/: processed results.
+- results/qualitative/: qualitative simulation evidence.
+- figures/: research figures in PNG and PDF formats.
+- docs/: experimental protocols and supporting documentation.
+- docs/evidence/: demonstration checksums and software versions.
+- docs/licenses/: original licence notices.
+
+## Reproducibility
+
+### Regenerate analysis from archived data
+
+The quantitative analysis can be regenerated without retraining
+the reinforcement learning models.
+
+Using the configured Python environment:
+
+    conda activate dex
+    python scripts/analyse_six_condition_training.py
+    python scripts/analyse_six_condition_evaluation.py
+    python scripts/plot_transient_success.py
+
+### Reproduce training
+
+Original installation instructions are retained in
 docs/ORIGINAL_DEX_README.md.
 
-After configuring the environment and generating the required
-100 NeedlePick demonstrations, the initial pilot configuration
-can be run using:
+A compatible environment and demonstration dataset are required.
 
-    bash scripts/run_pilot_01.sh
+Verify demonstration dataset integrity:
 
-Complete installation and reproduction instructions will be
-expanded as the research progresses.
+    sha256sum -c docs/evidence/demonstration_checksum.txt
 
-### Project Status
+Run a clean baseline experiment:
 
-- Simulation installation and verification: Complete
-- Expert demonstration generation and validation: Complete
-- Initial CPU training pilot: Complete
-- Meaningful baseline reproduction: In progress
-- Expert guidance corruption: Planned
-- Controlled experiments: Planned
-- Final analysis: Planned
+    bash scripts/run_robustness.sh 1 0.00
 
-### Attribution and Licensing
+Run a corrupted guidance experiment:
+
+    bash scripts/run_robustness.sh 1 0.05
+
+These commands launch new training runs.
+
+Large model checkpoints, demonstration datasets and local
+training directories are excluded from version control.
+
+## Supporting Documentation
+
+- docs/DEMONSTRATIONS.md
+- docs/EXPERIMENT_PLAN.md
+- docs/EXTENDED_EVALUATION_PROTOCOL.md
+- docs/EXPLORATORY_NOISE_PROTOCOL.md
+- docs/ORIGINAL_DEX_README.md
+
+## Limitations
+
+- Single simulated surgical manipulation task.
+- Reduced 50,000-step training budget.
+- Five independent training seeds per condition.
+- Approximate statistical intervals conditional on fixed scenarios.
+- Gaussian corruption simplifies imperfect expert guidance.
+- Intermediate noise conditions were selected exploratorily.
+- Qualitative recordings illustrate individual episodes.
+- No evaluation on physical surgical robots.
+
+This study does not establish clinical safety.
+
+## Attribution and Licensing
 
 The inherited DEX and SurRoL implementations are distributed
 under their respective MIT licences.
 
 Original copyright and licence notices are retained.
 
-The original implementation remains attributed to its authors.
-The proposed robustness investigation represents the intended
-coursework contribution.
+The controlled guidance corruption implementation and robustness
+investigation constitute the coursework contribution.
 
-This repository is an ongoing academic research project.
-It does not establish clinical safety or validate performance
-on physical surgical robots.
