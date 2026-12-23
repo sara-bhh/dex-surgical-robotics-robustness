@@ -1,0 +1,13 @@
+- task=NeedlePick-v0
+- agent=dex
+- device=cpu
+- use_wb=False
+- n_train_steps=50000
+- n_eval=10
+- n_save=5
+- n_log=100
+- n_eval_episodes=20
+- num_demo=100
+- seed=2
+- agent.guidance_noise_std=0.09
+- postfix=formal_sigma0.09_seed2
