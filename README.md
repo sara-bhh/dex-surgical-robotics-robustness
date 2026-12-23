@@ -250,3 +250,25 @@ Original copyright and licence notices are retained.
 The controlled guidance corruption implementation and robustness
 investigation constitute the coursework contribution.
 
+
+## Coursework Context
+
+This investigation was conducted for the Imperial College London
+coursework Application and Scientific Reporting of RL Methods
+to Real-World Problems (2026-27).
+
+## Generative AI Acknowledgement
+
+I used ChatGPT (OpenAI, https://chatgpt.com/) to assist with
+understanding reinforcement learning concepts, experimental
+planning, implementation, debugging, statistical analysis,
+figure generation, interpretation of results and repository
+documentation.
+
+All reported experimental results were obtained from actual
+training and evaluation runs conducted on my local computing
+environment and are traceable to the archived raw results,
+configuration files and experimental logs.
+
+I take responsibility for the implementation, interpretation,
+accuracy and scientific conclusions of the submitted work.
