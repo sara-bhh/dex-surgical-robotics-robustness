@@ -209,8 +209,15 @@ Run a corrupted guidance experiment:
 
 These commands launch new training runs.
 
-Large model checkpoints, demonstration datasets and local
-training directories are excluded from version control.
+Large model checkpoints and local training directories
+are excluded from version control.
+
+The exact original demonstration dataset is included in
+data/demonstrations/.
+
+See [Reproducibility Guide](docs/REPRODUCIBILITY.md)
+for installation, dataset restoration, training and
+evaluation instructions.
 
 ## Supporting Documentation
 

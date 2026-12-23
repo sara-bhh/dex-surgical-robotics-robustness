@@ -44,8 +44,10 @@ The original collection seed was not explicitly recorded.
 Regenerating the dataset may therefore produce different
 demonstrations.
 
-The original dataset is preserved locally, and its
-distribution method will be documented before submission.
+The exact original dataset is archived in
+data/demonstrations/data_NeedlePick-v0_random_100.npz.
+Restoration and checksum verification instructions are
+provided in docs/REPRODUCIBILITY.md.
 
 The 100% success rate describes the scripted expert
 controller, not a trained DEX policy.
