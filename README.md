@@ -259,7 +259,9 @@ to Real-World Problems (2026-27).
 
 ## Generative AI Acknowledgement
 
-I used ChatGPT (OpenAI, https://chatgpt.com/) to assist with
+I used ChatGPT (OpenAI, https://chatgpt.com/; GPT-6.2,
+with earlier model versions not independently recorded)
+to assist with
 understanding reinforcement learning concepts, experimental
 planning, implementation, debugging, statistical analysis,
 figure generation, interpretation of results and repository
