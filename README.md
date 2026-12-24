@@ -259,21 +259,28 @@ to Real-World Problems (2026-27).
 
 ## Generative AI Acknowledgement
 
-I used ChatGPT (OpenAI, https://chatgpt.com/; GPT-6.2,
-with earlier model versions not independently recorded)
-to assist with
-understanding reinforcement learning concepts, experimental
-planning, implementation, debugging, statistical analysis,
-figure generation, interpretation of results and repository
-documentation.
+I used ChatGPT (OpenAI, https://chatgpt.com/;
+GPT-6.2, with earlier model versions not independently
+recorded) to assist with understanding reinforcement
+learning concepts, experimental planning, code
+implementation, debugging, statistical analysis,
+figure generation, literature searches, interpretation
+of results, repository documentation, and the drafting
+and revision of the research paper.
+
+I used ChatGPT's built-in web search and file-review
+capabilities for literature identification, reference
+checking, and review of experimental evidence and
+research-paper drafts.
 
 All reported experimental results were obtained from actual
 training and evaluation runs conducted on my local computing
 environment and are traceable to the archived raw results,
 configuration files and experimental logs.
 
-I take responsibility for the implementation, interpretation,
-accuracy and scientific conclusions of the submitted work.
+I confirm that the submitted work is my own and take
+responsibility for the accuracy, implementation,
+interpretation and scientific conclusions of the work.
 
 ## Trained Model Checkpoints
 
